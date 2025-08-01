@@ -1,10 +1,10 @@
 <?php
 
-namespace Amtgard\Interfaces;
+namespace Amtgard\Interface;
 
 interface PubSubQueueInterface
 {
-    public function addQueue(RedrivableQueueInterface $setQueue): String;
+    public function addQueue(String $queueName, SetQueueInterface $setQueue): String;
 
     public function redrive($queueName);
 
@@ -14,7 +14,7 @@ interface PubSubQueueInterface
 
     public function unsubscribe(String $queueName);
 
-    public function publish(String $queueName, String $key, String $message, bool $replace = true): String;
+    public function publish(String $queueName, \JsonSerializable|string $key, \JsonSerializable|string $message, bool $replace = true): mixed;
 
 
 }

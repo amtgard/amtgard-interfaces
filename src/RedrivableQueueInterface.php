@@ -1,10 +1,10 @@
 <?php
 
-namespace Amtgard\Interfaces;
+namespace Amtgard\Interface;
 
 interface RedrivableQueueInterface extends QueueInterface
 {
     public function redrive();
 
-    public function commit(String $entry): mixed;
+    public function commit(EntryInterface $entry): mixed;
 }
